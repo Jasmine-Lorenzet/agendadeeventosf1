@@ -1,0 +1,779 @@
+/* Reset e Variáveis CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores da FIA e F1 */
+    --fia-red: #E10600;
+    --fia-white: #FFFFFF;
+    --fia-black: #000000;
+    --fia-silver: #C0C0C0;
+    --fia-gold: #FFD700;
+    
+    /* Cores de apoio */
+    --dark-gray: #1a1a1a;
+    --medium-gray: #333333;
+    --light-gray: #666666;
+    --border-gray: #444444;
+    
+    /* Gradientes */
+    --gradient-red: linear-gradient(135deg, #E10600, #B30500);
+    --gradient-dark: linear-gradient(135deg, #1a1a1a, #000000);
+    
+    /* Sombras */
+    --shadow-light: 0 2px 10px rgba(225, 6, 0, 0.1);
+    --shadow-medium: 0 4px 20px rgba(225, 6, 0, 0.2);
+    --shadow-heavy: 0 8px 30px rgba(225, 6, 0, 0.3);
+    
+    /* Transições */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--fia-black);
+    color: var(--fia-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Banner Superior */
+.banner-container {
+    width: 100%;
+    height: 80px;
+    background: var(--gradient-dark);
+    border-bottom: 2px solid var(--fia-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--light-gray);
+    font-size: 14px;
+}
+
+.banner-placeholder i {
+    font-size: 24px;
+    color: var(--fia-red);
+}
+
+/* Header */
+.header {
+    background: var(--gradient-dark);
+    padding: 20px 0;
+    border-bottom: 3px solid var(--fia-red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo i {
+    font-size: 32px;
+    color: var(--fia-red);
+    animation: pulse 2s infinite;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    background: var(--gradient-red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 2px solid var(--border-gray);
+    color: var(--fia-white);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-medium);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.nav-btn:hover {
+    border-color: var(--fia-red);
+    background: rgba(225, 6, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: var(--gradient-red);
+    border-color: var(--fia-red);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Filtros */
+.filters-container {
+    background: var(--dark-gray);
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-gray);
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filters select,
+.filters input {
+    background: var(--medium-gray);
+    border: 2px solid var(--border-gray);
+    color: var(--fia-white);
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: var(--transition-fast);
+}
+
+.filters select:focus,
+.filters input:focus {
+    outline: none;
+    border-color: var(--fia-red);
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.1);
+}
+
+.filters input::placeholder {
+    color: var(--light-gray);
+}
+
+#clearFilters {
+    background: var(--fia-red);
+    border: none;
+    color: var(--fia-white);
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+#clearFilters:hover {
+    background: #B30500;
+    transform: translateY(-1px);
+}
+
+/* Conteúdo Principal */
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding: 40px 0;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-gray);
+}
+
+.section-header h2 {
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-header h2 i {
+    color: var(--fia-red);
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.stat i {
+    color: var(--fia-red);
+}
+
+/* Grid de Eventos */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.event-card {
+    background: var(--gradient-dark);
+    border: 2px solid var(--border-gray);
+    border-radius: 12px;
+    padding: 25px;
+    transition: var(--transition-medium);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-red);
+    transform: scaleX(0);
+    transition: var(--transition-medium);
+}
+
+.event-card:hover::before {
+    transform: scaleX(1);
+}
+
+.event-card:hover {
+    border-color: var(--fia-red);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.event-round {
+    background: var(--fia-red);
+    color: var(--fia-white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.favorite-btn {
+    background: none;
+    border: none;
+    color: var(--light-gray);
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+    color: var(--fia-red);
+    transform: scale(1.2);
+}
+
+.event-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--fia-white);
+}
+
+.event-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--light-gray);
+    margin-bottom: 15px;
+}
+
+.event-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fia-silver);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.event-type {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.event-type.sprint {
+    background: rgba(255, 215, 0, 0.2);
+    color: var(--fia-gold);
+    border: 1px solid var(--fia-gold);
+}
+
+.event-type.regular {
+    background: rgba(192, 192, 192, 0.2);
+    color: var(--fia-silver);
+    border: 1px solid var(--fia-silver);
+}
+
+/* Grid de Equipes */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.team-card {
+    background: var(--gradient-dark);
+    border: 2px solid var(--border-gray);
+    border-radius: 12px;
+    padding: 25px;
+    transition: var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transition: var(--transition-medium);
+}
+
+.team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+}
+
+.team-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.team-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fia-white);
+}
+
+.team-name {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.team-country {
+    color: var(--light-gray);
+    font-size: 14px;
+}
+
+.team-info {
+    margin-bottom: 15px;
+}
+
+.team-drivers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.driver {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.driver-number {
+    background: var(--fia-red);
+    color: var(--fia-white);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Cores das Equipes */
+.team-card[data-team="red-bull"]::before { background: linear-gradient(90deg, #1E3A8A, #DC2626); }
+.team-card[data-team="red-bull"] .team-logo { background: linear-gradient(135deg, #1E3A8A, #DC2626); }
+
+.team-card[data-team="mercedes"]::before { background: linear-gradient(90deg, #10B981, #6B7280); }
+.team-card[data-team="mercedes"] .team-logo { background: linear-gradient(135deg, #10B981, #6B7280); }
+
+.team-card[data-team="ferrari"]::before { background: linear-gradient(90deg, #DC2626, #7F1D1D); }
+.team-card[data-team="ferrari"] .team-logo { background: linear-gradient(135deg, #DC2626, #7F1D1D); }
+
+.team-card[data-team="mclaren"]::before { background: linear-gradient(90deg, #F97316, #EA580C); }
+.team-card[data-team="mclaren"] .team-logo { background: linear-gradient(135deg, #F97316, #EA580C); }
+
+.team-card[data-team="aston-martin"]::before { background: linear-gradient(90deg, #059669, #047857); }
+.team-card[data-team="aston-martin"] .team-logo { background: linear-gradient(135deg, #059669, #047857); }
+
+.team-card[data-team="alpine"]::before { background: linear-gradient(90deg, #3B82F6, #EC4899); }
+.team-card[data-team="alpine"] .team-logo { background: linear-gradient(135deg, #3B82F6, #EC4899); }
+
+.team-card[data-team="williams"]::before { background: linear-gradient(90deg, #2563EB, #1D4ED8); }
+.team-card[data-team="williams"] .team-logo { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+
+.team-card[data-team="alphatauri"]::before { background: linear-gradient(90deg, #1F2937, #374151); }
+.team-card[data-team="alphatauri"] .team-logo { background: linear-gradient(135deg, #1F2937, #374151); }
+
+.team-card[data-team="alfa-romeo"]::before { background: linear-gradient(90deg, #DC2626, #FFFFFF); }
+.team-card[data-team="alfa-romeo"] .team-logo { background: linear-gradient(135deg, #DC2626, #FFFFFF); }
+
+.team-card[data-team="haas"]::before { background: linear-gradient(90deg, #FFFFFF, #DC2626); }
+.team-card[data-team="haas"] .team-logo { background: linear-gradient(135deg, #FFFFFF, #DC2626); color: #000; }
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: var(--gradient-dark);
+    border: 2px solid var(--fia-red);
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    border-bottom: 2px solid var(--border-gray);
+}
+
+.modal-header h3 {
+    font-size: 24px;
+    color: var(--fia-white);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--light-gray);
+    font-size: 24px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--fia-red);
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.modal-detail i {
+    color: var(--fia-red);
+    font-size: 20px;
+    width: 25px;
+}
+
+.modal-detail-content h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: var(--fia-white);
+}
+
+.modal-detail-content p {
+    color: var(--light-gray);
+    font-size: 14px;
+}
+
+/* Favoritos */
+.favorites-container {
+    min-height: 300px;
+}
+
+.empty-favorites {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--light-gray);
+}
+
+.empty-favorites i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    color: var(--border-gray);
+}
+
+.empty-favorites h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Loading */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--fia-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.loading.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    font-size: 48px;
+    color: var(--fia-red);
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+.loading p {
+    font-size: 18px;
+    color: var(--light-gray);
+}
+
+/* Footer */
+.footer {
+    background: var(--gradient-dark);
+    border-top: 3px solid var(--fia-red);
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-section h4 {
+    color: var(--fia-red);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    color: var(--light-gray);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.footer-section ul li a:hover {
+    color: var(--fia-red);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    color: var(--light-gray);
+    font-size: 24px;
+    transition: var(--transition-fast);
+}
+
+.social-links a:hover {
+    color: var(--fia-red);
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-gray);
+    color: var(--light-gray);
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .nav-menu {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filters select,
+    .filters input {
+        width: 100%;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .events-grid,
+    .teams-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .logo h1 {
+        font-size: 20px;
+    }
+    
+    .section-header h2 {
+        font-size: 24px;
+    }
+    
+    .event-card,
+    .team-card {
+        padding: 20px;
+    }
+    
+    .banner-container {
+        height: 60px;
+    }
+}
